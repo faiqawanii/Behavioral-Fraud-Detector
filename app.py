@@ -76,12 +76,16 @@ is_max_amount = 1 if amount == user_max else 0
 if st.button("🔍 Analyze Transaction"):
 
     features = np.array([[
-        amount, zscore, amount_ratio,
-        hour, day, velocity,
-        user_mean, user_count, user_max,
-        is_night, is_weekend, is_round,
-        high_velocity, is_max_amount
-    ]])
+    amount, zscore, amount_ratio,
+    hour, day, velocity,
+    user_mean, user_count, user_max,
+    is_night, is_weekend, is_round,
+    high_velocity, is_max_amount,
+    0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0,
+    0, 0
+]])
 
     prob    = model.predict_proba(features)[0][1]
     percent = round(prob * 100)
@@ -98,7 +102,7 @@ if st.button("🔍 Analyze Transaction"):
             <div class="result-high">
                 <div class="score" style="color:#ff4b4b;">{percent}%</div>
                 <div style="color:#ff8080;font-size:18px;font-weight:700;margin-top:4px;">High Fraud Risk</div>
-                <div style="color:#aaa;font-size:13px;margin-top:4px;">Confidence: {round(prob*100,1)}% probability of fraud</div>
+                <div style="color:#aaa;font-size:13px;margin-top:4px;">Confidence: {round(prob*100)}% probability of fraud</div>
                 <div class="action-box" style="background:#2a0a0a;border:1px solid #ff4b4b44;">
                     <div class="action-title" style="color:#ff6b6b;">Recommended Actions</div>
                     <div class="action-item" style="color:#ffaaaa;">🚫 Block transaction immediately</div>
@@ -115,7 +119,7 @@ if st.button("🔍 Analyze Transaction"):
             <div class="result-mid">
                 <div class="score" style="color:#ffa500;">{percent}%</div>
                 <div style="color:#ffcc66;font-size:18px;font-weight:700;margin-top:4px;">Medium Fraud Risk</div>
-                <div style="color:#aaa;font-size:13px;margin-top:4px;">Confidence: {round(prob*100,1)}% probability of fraud</div>
+                <div style="color:#aaa;font-size:13px;margin-top:4px;">Confidence: {round(prob*100)}% probability of fraud</div>
                 <div class="action-box" style="background:#1a1200;border:1px solid #ffa50044;">
                     <div class="action-title" style="color:#ffc04d;">Recommended Actions</div>
                     <div class="action-item" style="color:#ffe0a0;">⏸️ Hold transaction for 10 minutes</div>
@@ -131,7 +135,7 @@ if st.button("🔍 Analyze Transaction"):
             <div class="result-low">
                 <div class="score" style="color:#00c852;">{percent}%</div>
                 <div style="color:#66ff99;font-size:18px;font-weight:700;margin-top:4px;">Low Fraud Risk</div>
-                <div style="color:#aaa;font-size:13px;margin-top:4px;">Confidence: {round((1-prob)*100,1)}% probability of legitimate</div>
+                <div style="color:#aaa;font-size:13px;margin-top:4px;">Confidence: {round((1-prob)*100)}% probability of legitimate</div>
                 <div class="action-box" style="background:#0a1a0e;border:1px solid #00c85244;">
                     <div class="action-title" style="color:#00c852;">Recommended Actions</div>
                     <div class="action-item" style="color:#99ffbb;">✅ Approve transaction</div>
